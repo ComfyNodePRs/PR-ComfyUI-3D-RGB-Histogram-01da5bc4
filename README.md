@@ -1,7 +1,9 @@
-# ComfyUI RGB Histogram 3D
+# ComfyUI 3D RGB Histogram
 
 A ComfyUI custom node that renders an interactive **3D RGB color histogram**
 of an image directly on the node, using [Three.js](https://threejs.org/).
+
+![RGB Histogram 3D preview](https://raw.githubusercontent.com/petrvavrin/assets/refs/heads/main/histogram.png)
 
 Each point in the cube represents a color bucket; its position encodes the
 R/G/B values, and its color shows either the actual RGB color or the bucket
@@ -24,11 +26,11 @@ Search for **"RGB Histogram 3D"** in ComfyUI Manager and install.
 1. Clone this repository into your `ComfyUI/custom_nodes/` folder:
    ```bash
    cd ComfyUI/custom_nodes
-   git clone https://github.com/petrvavrin/comfyui-rgb-histogram-3d.git
+   git clone https://github.com/petrvavrin/ComfyUI-3D-RGB-Histogram.git
    ```
 2. Install the Python dependencies:
    ```bash
-   pip install -r comfyui-rgb-histogram-3d/requirements.txt
+   python_embeded\python.exe -m pip install -r ComfyUI\custom_nodes\ComfyUI-3D-RGB-Histogram\requirements.txt
    ```
 3. Restart ComfyUI.
 

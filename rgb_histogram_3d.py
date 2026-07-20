@@ -78,7 +78,12 @@ class RGBHistogram3DNode:
         filename = f"rgb_histogram_3d_temp_{unique_id or 'default'}.png"
         filepath = os.path.join(temp_dir, filename)
 
-        img.save(filepath, format="PNG")
+        try:
+            img.save(filepath, format="PNG")
+        except OSError as e:
+            raise RuntimeError(
+                f"RGBHistogram3DNode: failed to write preview file to {filepath}: {e}"
+            ) from e
 
         # Use a custom key, 'histogram_data', so ComfyUI does not render the default 2D preview
 

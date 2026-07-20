@@ -136,6 +136,15 @@ app.registerExtension({
         { passive: false },
       );
 
+      // Pause the render loop while the node is scrolled out of view or the
+      // ComfyUI tab isn't visible, so idle nodes don't keep burning GPU/CPU.
+      this.isVisible = true;
+      const intersectionObserver = new IntersectionObserver((entries) => {
+        self.isVisible = entries[entries.length - 1].isIntersecting;
+      });
+      intersectionObserver.observe(container);
+      this.intersectionObserver = intersectionObserver;
+
       // Watch node size for proper resize rendering
       const resizeObserver = new ResizeObserver(() => {
         if (self.renderer && self.camera) {
@@ -187,11 +196,11 @@ app.registerExtension({
 
       this.scene = new THREE.Scene();
 
-      this.camera = new THREE.PerspectiveCamera(42, rect.width / rect.height, 0.1, 100);
+      this.camera = new THREE.PerspectiveCamera(42, initialWidth / initialHeight, 0.1, 100);
       this.camera.position.set(0, 0, this.camDist);
 
       this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
-      this.renderer.setSize(rect.width, rect.height, false);
+      this.renderer.setSize(initialWidth, initialHeight, false);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
       this.ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
@@ -249,6 +258,8 @@ app.registerExtension({
         if (self.isRemoved) return;
         self.animationFrameId = requestAnimationFrame(animate);
 
+        if (!self.isVisible) return;
+
         const autoRotate = self.getWidgetValue('auto_rotate');
         if (autoRotate && !self.dragging) self.rotY += 0.0016;
 
@@ -281,6 +292,9 @@ app.registerExtension({
       }
       if (this.resizeObserver) {
         this.resizeObserver.disconnect();
+      }
+      if (this.intersectionObserver) {
+        this.intersectionObserver.disconnect();
       }
 
       // Dispose every geometry/material this node created, not just `points`
@@ -418,10 +432,10 @@ app.registerExtension({
         const z = (b / (bins - 1)) * 2 - 1;
         positions.push(x, y, z);
 
-        const t = Math.pow(count / max, 0.4);
         if (colorMode === 'rgb') {
           colors.push(r / (bins - 1), g / (bins - 1), b / (bins - 1));
         } else {
+          const t = Math.pow(count / max, 0.4);
           const [cr, cg, cb] = densityColor(t);
           colors.push(cr, cg, cb);
         }

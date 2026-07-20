@@ -15,7 +15,7 @@ frequency (density).
 - Orbit and zoom the cube directly with the mouse
 - Toggle axis, bounding box, and floor grid overlays
 - Switch between `RGB` and `Density` coloring modes
-- Works offline with bundled Three.js, with CDN fallback if needed
+- Works fully offline with bundled Three.js
 
 ## Installation
 
@@ -35,8 +35,7 @@ Search for **"RGB Histogram 3D"** in ComfyUI Manager and install.
 3. Restart ComfyUI.
 
 The node ships with a vendored copy of Three.js (r128) under `web/lib/`, so
-it works fully offline. If that file is ever missing, it falls back to
-loading Three.js from cdnjs.
+it works fully offline as long as that file is present.
 
 ## Usage
 

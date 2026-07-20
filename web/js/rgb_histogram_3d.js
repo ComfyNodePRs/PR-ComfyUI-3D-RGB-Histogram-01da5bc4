@@ -1,10 +1,8 @@
 import { app } from '../../../scripts/app.js';
 
-// Resolve the base URL of this extension folder from the currently executing
-// script, so vendored assets work regardless of the custom node folder name.
-const EXTENSION_BASE_URL = new URL('.', import.meta.url).href;
-const LOCAL_THREE_URL = `${EXTENSION_BASE_URL}lib/three.min.js`;
-const CDN_THREE_URL = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+// Resolve the bundled Three.js asset path from the currently executing script,
+// so vendored assets work regardless of the custom node folder name.
+const LOCAL_THREE_URL = new URL('../lib/three.min.js', import.meta.url).href;
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -16,20 +14,17 @@ function loadScript(src) {
   });
 }
 
-// Load Three.js if it is not already present in the window. Prefers the
-// vendored copy shipped with this extension (works offline, no CDN
-// dependency); falls back to the CDN build if the local file is missing.
-// A shared promise is cached on window so multiple node instances created at
-// the same time don't race and inject the <script> tag more than once.
+// Load Three.js if it is not already present in the window. The extension is
+// intentionally bundled for fully offline use, so it only loads the vendored
+// copy shipped with this node. A shared promise is cached on window so
+// multiple node instances created at the same time don't race and inject the
+// <script> tag more than once.
 function loadThree() {
   if (window.THREE) return Promise.resolve();
   if (!window.__histogram3dThreeLoading) {
-    window.__histogram3dThreeLoading = loadScript(LOCAL_THREE_URL).catch(() => {
-      console.warn('RGBHistogram3D: local three.min.js not found, falling back to CDN');
-      return loadScript(CDN_THREE_URL);
-    }).catch((err) => {
+    window.__histogram3dThreeLoading = loadScript(LOCAL_THREE_URL).catch((err) => {
       window.__histogram3dThreeLoading = null;
-      throw err;
+      throw new Error('RGBHistogram3D: bundled three.min.js is required for offline use');
     });
   }
   return window.__histogram3dThreeLoading;

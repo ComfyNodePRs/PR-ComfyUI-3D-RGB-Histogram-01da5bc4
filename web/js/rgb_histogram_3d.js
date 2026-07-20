@@ -136,8 +136,8 @@ app.registerExtension({
         { passive: false },
       );
 
-      // Pause the render loop while the node is scrolled out of view or the
-      // ComfyUI tab isn't visible, so idle nodes don't keep burning GPU/CPU.
+      // Pause the render loop while the node is scrolled out of the
+      // viewport, so idle off-screen nodes don't keep burning GPU/CPU.
       this.isVisible = true;
       const intersectionObserver = new IntersectionObserver((entries) => {
         self.isVisible = entries[entries.length - 1].isIntersecting;
@@ -260,7 +260,7 @@ app.registerExtension({
       animate();
 
       // If the node already executed and has an image waiting (loaded before
-      // Three.js finished downloading from the CDN), build the points now.
+      // the bundled three.min.js finished loading), build the points now.
       if (this.currentImg) {
         this.buildPoints();
       } else {
@@ -335,7 +335,8 @@ app.registerExtension({
       }
     };
 
-    // Compute color density
+    // Map a normalized density value (0-1) to a color along a fixed
+    // gradient; used only in Density color mode.
     function densityColor(t) {
       const stops = [
         [0.05, 0.05, 0.2],

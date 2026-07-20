@@ -178,6 +178,13 @@ app.registerExtension({
     // Initialization method for the Three.js scene
     nodeType.prototype.initThree = function (canvas, container) {
       const rect = container.getBoundingClientRect();
+      // If the container isn't laid out yet (e.g. the node was created
+      // while hidden or off-screen), width/height can be 0. Falling back to
+      // 1px avoids a NaN aspect ratio, which would otherwise leave the
+      // camera permanently broken until something else triggers a resize.
+      const initialWidth = rect.width || 1;
+      const initialHeight = rect.height || 1;
+
       this.scene = new THREE.Scene();
 
       this.camera = new THREE.PerspectiveCamera(42, rect.width / rect.height, 0.1, 100);
@@ -357,7 +364,7 @@ app.registerExtension({
 
     // Build the 3D histogram points from the loaded image
     nodeType.prototype.buildPoints = function () {
-      if (!this.currentImg || !this.renderer) return;
+      if (this.isRemoved || !this.currentImg || !this.renderer) return;
 
       const img = this.currentImg;
       const bins = this.getWidgetValue('bins') || 24;
@@ -466,6 +473,11 @@ app.registerExtension({
         const img = new Image();
         const self = this;
         img.onload = () => {
+          // The node may have been deleted while this image was still
+          // loading. Bail out so we don't build new THREE.js geometry into
+          // a scene that onRemoved has already torn down (that geometry
+          // would never get disposed, leaking GPU memory).
+          if (self.isRemoved) return;
           self.currentImg = img;
           self.buildPoints();
         };

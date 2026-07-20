@@ -163,7 +163,6 @@ app.registerExtension({
           'bins',
           'point_size',
           'cube_scale',
-          'brightness',
           'color_mode',
           'auto_rotate',
           'show_axes',
@@ -202,17 +201,6 @@ app.registerExtension({
       this.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
       this.renderer.setSize(initialWidth, initialHeight, false);
       this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-      this.ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-      this.scene.add(this.ambientLight);
-
-      this.pointLight1 = new THREE.PointLight(0x6a8fff, 0.6, 20);
-      this.pointLight1.position.set(3, 3, 3);
-      this.scene.add(this.pointLight1);
-
-      this.pointLight2 = new THREE.PointLight(0xff6a9a, 0.4, 20);
-      this.pointLight2.position.set(-3, -2, -3);
-      this.scene.add(this.pointLight2);
 
       this.targetGroup = new THREE.Group();
       this.scene.add(this.targetGroup);
@@ -267,8 +255,6 @@ app.registerExtension({
         self.targetGroup.rotation.y = self.rotY;
         self.camera.position.z = self.camDist;
 
-        const t = Date.now() * 0.0003;
-        self.pointLight1.position.set(Math.sin(t) * 3, 2, Math.cos(t) * 3);
         self.renderer.render(self.scene, self.camera);
       }
       animate();
@@ -333,11 +319,6 @@ app.registerExtension({
 
       const scale = (this.getWidgetValue('cube_scale') || 100) / 100;
       if (this.targetGroup) this.targetGroup.scale.set(scale, scale, scale);
-
-      const brightness = (this.getWidgetValue('brightness') || 100) / 100;
-      if (this.ambientLight) this.ambientLight.intensity = 0.5 * brightness;
-      if (this.pointLight1) this.pointLight1.intensity = 0.6 * brightness;
-      if (this.pointLight2) this.pointLight2.intensity = 0.4 * brightness;
 
       const bins = this.getWidgetValue('bins') || 24;
       const colorMode = (this.getWidgetValue('color_mode') || 'RGB').toLowerCase();

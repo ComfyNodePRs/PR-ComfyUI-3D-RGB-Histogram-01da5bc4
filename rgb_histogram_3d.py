@@ -44,7 +44,6 @@ class RGBHistogram3DNode:
                 "bins": ("INT", {"default": 24, "min": 6, "max": 128, "step": 1}),
                 "point_size": ("INT", {"default": 14, "min": 4, "max": 34, "step": 1}),
                 "cube_scale": ("INT", {"default": 78, "min": 40, "max": 130, "step": 1}),
-                "brightness": ("INT", {"default": 100, "min": 30, "max": 150, "step": 1}),
                 "color_mode": (["RGB", "Density"], {"default": "RGB"}),
                 "auto_rotate": ("BOOLEAN", {"default": False}),
                 "show_axes": ("BOOLEAN", {"default": True}),
@@ -61,7 +60,7 @@ class RGBHistogram3DNode:
     FUNCTION = "render_histogram"
     CATEGORY = "image/analysis"
 
-    def render_histogram(self, image, bins, point_size, cube_scale, brightness, color_mode, auto_rotate, show_axes, show_box, show_floor, unique_id=None):
+    def render_histogram(self, image, bins, point_size, cube_scale, color_mode, auto_rotate, show_axes, show_box, show_floor, unique_id=None):
         # ComfyUI passes the image as a torch.Tensor in the format [B, H, W, C].
         # We take the first image from the batch; if a batch with more than
         # one image was connected, only the first is visualized.

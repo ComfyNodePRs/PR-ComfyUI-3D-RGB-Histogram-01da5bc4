@@ -54,7 +54,6 @@ renders an interactive preview widget directly on the node.
 | `bins` | `24` | Number of buckets per color channel (higher = more detail, slower) |
 | `point_size` | `14` | Size of each point in the cube |
 | `cube_scale` | `78` | Overall scale of the histogram cube |
-| `brightness` | `100` | Scene lighting intensity |
 | `color_mode` | `RGB` | `RGB` colors points by their actual color; `Density` colors by how frequently that color appears |
 | `auto_rotate` | `False` | Slowly spin the cube automatically |
 | `show_axes` | `True` | Show the R/G/B axis indicators |

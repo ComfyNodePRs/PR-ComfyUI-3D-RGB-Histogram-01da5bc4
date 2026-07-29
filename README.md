@@ -19,9 +19,6 @@ frequency (density).
 
 ## Installation
 
-### Via ComfyUI Manager
-Search for **"RGB Histogram 3D"** in ComfyUI Manager and install.
-
 ### Manual
 1. Clone this repository into your `ComfyUI/custom_nodes/` folder:
    ```bash
